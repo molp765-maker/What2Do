@@ -1,0 +1,61 @@
+# Publish What2Do to GitHub Pages on every push to main.
+# The Supabase settings come from repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_URL       e.g. https://your-project.supabase.co
+#   SUPABASE_ANON_KEY  the publishable/anon key (never the sb_secret_ / service_role key)
+# They are written into js/core/cloud-config.local.js only inside the build, so they never enter the repo.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run tests
+        run: npm test
+
+      - name: Write Supabase config from secrets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::warning::SUPABASE_URL / SUPABASE_ANON_KEY secrets are not set. The site will deploy, but sign-in will be off."
+          else
+            node -e 'const c={url:process.env.SUPABASE_URL,anonKey:process.env.SUPABASE_ANON_KEY};require("fs").writeFileSync("js/core/cloud-config.local.js","export const CLOUD_CONFIG = "+JSON.stringify(c,null,2)+";\n")'
+          fi
+
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp -r index.html manifest.webmanifest service-worker.js css js assets _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

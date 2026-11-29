@@ -9,7 +9,7 @@ import {getLayout} from './dashboard.js';
 import {todayWidget, plansWidget, diaryWidget, friendsWidget} from './widgets.js';
 
 export const H={pf:1};
-export const PN={1:['Urgent','#e5312f'],2:['Important','#c98024'],3:['Low','#7b6a86']};
+export const PN={1:['Urgent','var(--bad)'],2:['Important','#c98024'],3:['Low','#7b6a86']};
 const R=39.5,C=2*Math.PI*R;
 export const openP=p=>S.tasks.filter(t=>!t.done&&(t.pri||2)===p);
 
@@ -47,7 +47,7 @@ else if(EXTRA[id])out+=EXTRA[id]()}
 return out}
 
 export function homeView(){const n=Prefs.get('name','');
-return `<div class="page home"><div class="h-top"><h1 class="h-hello">Kia Ora${n?', '+esc(n):''}!</h1><button class="btn h-edit" data-dash-edit aria-label="Customize Home">Edit</button></div>${S.err?errCard():''}${homeBody(getLayout())}</div>`}
+return `<div class="page home"><div class="h-top"><h1 class="h-hello">Kia ora${n?', '+esc(n):''}!</h1><button class="btn h-edit" data-dash-edit aria-label="Customize Home">Edit</button></div>${S.err?errCard():''}${homeBody(getLayout())}</div>`}
 
 const todoW=()=>`<div class="h-need"><h2>You need to do something!</h2><div class="h-prow"><div class="seg3" role="radiogroup" aria-label="Task priority" style="--i:${H.pf-1}"><i class="seg3-pill"></i>${[1,2,3].map(p=>`<button role="radio" aria-checked="${H.pf===p}" tabindex="${H.pf===p?0:-1}" data-pf="${p}" style="--c:${PN[p][1]}">${PN[p][0]}<em>${openP(p).length}</em></button>`).join('')}</div><button class="ntb" data-newtk aria-label="New task"><span>New task</span><i>${ic('plus')}</i></button></div><div class="card h-list" id="hl" aria-live="polite">${listHTML()}</div></div>`;
 

@@ -11,13 +11,13 @@
 .btn{height:36px;padding:0 16px;border:0;border-radius:22px;background:var(--lilac);color:var(--deep);font:600 13px "Poppins",sans-serif;white-space:nowrap}
 .btn:hover{background:#ecc3f7}
 .btn.pri{background:var(--magenta);color:#fff}.btn.pri:hover{background:#9c3688}
-.btn.dng{background:#e5312f22;color:#a3211f}.btn.dng:hover{background:#e5312f33}
+.btn.dng{background:var(--bad-soft);color:var(--bad-ink)}.btn.dng:hover{background:#efc4bd}
 .btn.sm{height:28px;padding:0 11px;font-size:12px;background:var(--hover)}.btn.sm:hover{background:#d9c98f}
 .btn.sm.pri{background:var(--magenta)}
 .card .btn:not(.pri):not(.dng),dialog .btn:not(.pri):not(.dng){background:var(--deep);color:var(--cream)}
 .card .btn:not(.pri):not(.dng):hover,dialog .btn:not(.pri):not(.dng):hover{background:var(--plum)}
 .in,.f input,.f select,.f textarea{border:1.5px solid var(--line);background:var(--cream2);color:var(--ink);border-radius:14px;height:auto;min-height:38px;padding:8px 13px}
-.in::placeholder{color:#8a6a96}
+.in::placeholder{color:#73527f}
 .in:focus,.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--magenta);outline:0}
 .qa{width:100%;margin-bottom:6px}
 input[type=checkbox]{accent-color:var(--magenta)}
@@ -46,17 +46,17 @@ input[type=checkbox]{accent-color:var(--magenta)}
 .ck{border:2px solid var(--magenta);border-radius:7px;width:22px;height:22px}
 .ck svg{stroke:var(--cream)}
 .done .ck{background:var(--magenta);border-color:var(--magenta)}
-.done .tt{color:#8a6a96}
+.done .tt{color:#73527f}
 .tkl.pop{animation:popout .38s ease forwards}
 @keyframes popout{60%{opacity:.5}to{opacity:0;transform:translateX(12px)}}
 .prog i{background:var(--magenta)}
-.tkl.late .mt{color:#c0392b}
+.tkl.late .mt{color:var(--bad-ink)}
 /* Dialog */
 dialog{border:0;border-radius:26px;background:var(--panel);color:var(--ink);padding:22px;width:min(480px,92vw);max-height:90vh}
 dialog::backdrop{background:#1a0a2499}
 dialog h3{font:700 18px "Poppins",sans-serif}
 .f>span{color:var(--mute);font:500 11.5px "Poppins",sans-serif}
-.err{color:#a3211f}
+.err{color:var(--bad-ink)}
 .acts{justify-content:flex-end}
 /* Notifications */
 .npop{left:8px;right:8px;top:calc(114px + env(safe-area-inset-top,0px));width:auto;max-width:none;background:var(--panel);border:0;border-radius:20px;box-shadow:0 14px 40px #1a0a24aa;max-height:min(640px,calc(100vh - 130px))}
@@ -99,7 +99,7 @@ p.empty.dy-none{color:var(--lilac)}
 .friend-message{background:var(--hover)}
 .friend-card{border:0;background:var(--cream2);border-radius:16px}
 .friend-invite{background:var(--cream2);border-radius:14px}
-.friend-error{color:#a3211f}
+.friend-error{color:var(--bad-ink)}
 /* Home */
 .home{display:block}
 .h-hello{margin-bottom:12px}
@@ -155,7 +155,7 @@ button.h-tile:hover{background:#f3e9c4}
 .pmenu>button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:11px 10px;border-radius:12px;font:500 14px "Poppins",sans-serif}
 .pmenu>button:hover{background:#e6d9a8}
 .pmenu em{font:700 11px "Poppins",sans-serif;font-style:normal;background:var(--bad);color:#fff;border-radius:9px;min-width:18px;height:18px;text-align:center;line-height:18px;padding:0 4px}
-.pmenu .out{color:#a3211f}
+.pmenu .out{color:var(--bad-ink)}
 .drawer{position:fixed;left:0;top:0;bottom:0;width:270px;max-width:84vw;background:var(--deep);padding:calc(70px + env(safe-area-inset-top,0px)) 14px 20px;display:grid;align-content:start;gap:2px;z-index:21;animation:sl .2s;overflow:auto}
 .drawer button{text-align:left;padding:11px 14px;border-radius:12px;font:500 15px "Poppins",sans-serif;color:var(--lilac);display:flex;justify-content:space-between;align-items:center}
 .drawer button:hover{background:#ffffff14}.drawer button[aria-current=page]{background:#ffffff1f;color:#fff}
@@ -215,7 +215,6 @@ dialog{width:min(520px,92vw)}
 .tools .btn[data-cal]:not([data-cal="0"]){width:36px;padding:0}
 @media (max-width:700px){.seg button{padding:7px 11px}.tools{gap:6px}}
 body[data-view="auth"]{background-position:center bottom}
-.btn.dng{background:#f4d5d0;color:#8a1f18}.btn.dng:hover{background:#efc4bd}
 .friend-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:8px 8px 8px 16px;border-radius:16px;background:var(--panel);color:var(--mute);font-size:13px}
 /* Customizable Home */
 .h-gr.solo-ov{grid-template-columns:1fr;grid-template-rows:auto}

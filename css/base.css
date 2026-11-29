@@ -1,6 +1,6 @@
 /* Design tokens (plum theme), reset and global defaults */
 :root{--plum:#500071;--deep:#2a0044;--magenta:#8a2a78;--lilac:#e0aaf0;--cream:#efe3b8;--cream2:#fbf4d8;
---bg:#fbf4d8;--panel:#efe3b8;--ink:#2a0044;--mute:#6a2f7e;--line:#d9c98f;--acc:#8a2a78;--accink:#efe3b8;--hover:#e6d9a8;--warm:#b8741a;--ok:#2a8f84;--bad:#e5312f;--stage:var(--bg);
+--bg:#fbf4d8;--panel:#efe3b8;--ink:#2a0044;--mute:#6a2f7e;--line:#d9c98f;--acc:#8a2a78;--accink:#efe3b8;--hover:#e6d9a8;--warm:#b8741a;--ok:#2a8f84;--bad:#c62828;--bad-ink:#a3211f;--bad-soft:#f4d5d0;--stage:var(--bg);
 box-sizing:border-box}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}

@@ -15,4 +15,4 @@ ${card('Local storage','w','',`<div class="row"><div><b>Database</b><span id="db
 export async function storageStatus(){const s=document.getElementById('dbs'),c=document.getElementById('dbc');
 try{await DB.open();s.innerHTML='<span class="st" style="--c:var(--ok)">IndexedDB ready</span> · stores: '+DB.stores.join(', ');
 const k=await Promise.all(DB.stores.map(x=>DB.count(x)));c.textContent=DB.stores.map((x,i)=>`${x} ${k[i]}`).join(' · ')}
-catch(e){s.innerHTML='<span class="st" style="--c:#e5484d">Unavailable</span> '+e.message;c.textContent='Data can’t be saved in this browser mode.'}}
+catch(e){s.innerHTML='<span class="st" style="--c:var(--bad)">Unavailable</span> '+e.message;c.textContent='Data can’t be saved in this browser mode.'}}

@@ -11,7 +11,7 @@ import {tick} from './scheduler.js';
 const DAYS=[[1,'Mon'],[2,'Tue'],[3,'Wed'],[4,'Thu'],[5,'Fri'],[6,'Sat'],[0,'Sun']];
 const sw=(path,on,label,sub)=>`<div class="row"><div><b>${label}</b><span>${sub}</span></div><label class="sw"><input type="checkbox" data-np="${path}" ${on?'checked':''} aria-label="${label}"><i></i></label></div>`;
 const time=(path,v,label,sub)=>`<div class="row"><div><b>${label}</b><span>${sub}</span></div><input class="in" type="time" data-np="${path}" value="${v}" aria-label="${label}"></div>`;
-const PERM={granted:['var(--ok)','On. System notifications are allowed.'],denied:['#e5484d','Blocked in your browser. Re-allow it from the site settings (the icon beside the address), then reload.'],default:['var(--warm)','Not enabled yet.'],unsupported:['var(--mute)','Not supported in this browser. You’ll still get in-app notifications.']};
+const PERM={granted:['var(--ok)','On. System notifications are allowed.'],denied:['var(--bad)','Blocked in your browser. Re-allow it from the site settings (the icon beside the address), then reload.'],default:['var(--warm)','Not enabled yet.'],unsupported:['var(--mute)','Not supported in this browser. You’ll still get in-app notifications.']};
 
 export function notifySettingsHTML(){
 const np=getNP(),p=permission(),[c,msg]=PERM[p]||PERM.unsupported;

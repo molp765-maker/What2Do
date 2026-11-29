@@ -6,7 +6,7 @@ import {Prefs} from '../storage/prefs.js';
 import {emit, on} from '../core/bus.js';
 import {permission, requestPermission, supported} from './delivery.js';
 
-const CAT={diary:['Diary','var(--warm)'],calendar:['Calendar','var(--acc)'],tasks:['Task','var(--ok)'],deadlines:['Deadline','#e5484d'],system:['System','var(--mute)']};
+const CAT={diary:['Diary','var(--warm)'],calendar:['Calendar','var(--acc)'],tasks:['Task','var(--ok)'],deadlines:['Deadline','var(--bad)'],system:['System','var(--mute)']};
 const $=id=>document.getElementById(id);
 let isOpen=false,opener=null;
 

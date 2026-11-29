@@ -10,10 +10,10 @@ const collections=[['events','Events'],['tasks','Tasks'],['diary','Diary entries
 let loading=null,checkedAt=0;
 
 export const Friends={
-  friends:[],incoming:[],outgoing:[],inviteCode:'',calendars:{},visible:new Set(),error:'',notice:'',
+  friends:[],incoming:[],outgoing:[],inviteCode:'',calendars:{},visible:new Set(),error:'',notice:'',unavailable:false,
   color(id){return colors[Math.max(0,this.friends.findIndex(f=>f.id===id))%colors.length]},
   reset(){
-    this.friends=[];this.incoming=[];this.outgoing=[];this.inviteCode='';this.calendars={};this.visible=new Set();this.error='';this.notice='';
+    this.friends=[];this.incoming=[];this.outgoing=[];this.inviteCode='';this.calendars={};this.visible=new Set();this.error='';this.notice='';this.unavailable=false;
     loading=null;checkedAt=0;
   },
   async refresh(force=false){
@@ -32,8 +32,8 @@ export const Friends={
         const schedules=await Promise.all(next.map(async friend=>({id:friend.id,records:await Cloud.friendSchedule(friend.id)})));
         this.calendars=Object.fromEntries(schedules.map(x=>[x.id,x.records||[]]));
         this.friends=this.friends.map(friend=>({...friend,records:this.calendars[friend.id]||[]}));
-        this.error='';
-      }catch(error){this.error=error.code==='friends-unavailable'?'':error.message}
+        this.error='';this.unavailable=false;
+      }catch(error){this.unavailable=error.code==='friends-unavailable';this.error=this.unavailable?'':error.message}
       finally{loading=null;emit('friends:changed')}
     })();
     return loading;
@@ -80,7 +80,7 @@ export const Friends={
         <form id="friend-email-form"><label>Email<input class="in" type="email" name="email" autocomplete="off" required></label><button class="btn pri">Send request</button></form>
         <form id="friend-code-form"><label>Invite code<input class="in" name="code" autocomplete="off" required></label><button class="btn">Connect by code</button></form>
       </div>
-      <div class="friend-invite"><div><b>Your invite code</b><span>${esc(code||'Loading…')}</span></div>${code?`<button class="btn" data-copy-friend-link="${esc(link)}">Copy invite link</button>`:''}</div>
+      <div class="friend-invite"><div><b>Your invite code</b><span>${esc(code||(this.unavailable?'Not available yet':'Loading…'))}</span></div>${code?`<button class="btn" data-copy-friend-link="${esc(link)}">Copy invite link</button>`:''}</div>
       ${requests}${friends?`<div class="friend-list"><h3>Your friends</h3>${friends}</div>`:'<p class="friend-empty">No friends yet. Add someone by email or share your invite link.</p>'}
     </section>`;
   }

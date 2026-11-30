@@ -131,3 +131,11 @@ dialog[open]::backdrop{opacity:1;transition:opacity var(--dur-base) var(--ease-o
   .sw input:active+i:after{width:16px}
   .sw input:checked:active+i:after{transform:translateX(16px)}
 }
+
+/* ---------- Calendar zoom ----------
+   The calendar claims the pinch (the rest of the page keeps normal browser zoom). While a gesture runs the view
+   is scaled live; on commit a frozen copy of the old view (the ghost) morphs away while the new level grows in. */
+.cal-zoom{touch-action:pan-x pan-y}
+.cal-zoom.zooming{will-change:transform}
+.cal-zoom-ghost{position:fixed;z-index:5;pointer-events:none;margin:0;will-change:transform,opacity}
+.seg button[data-preview]{box-shadow:inset 0 0 0 2px currentColor}

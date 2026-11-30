@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LEVELS, HOUR_PX, nextLevel, zoomTarget, decide, rubber, monthRows} from '../js/core/calzoom.js';
+import {LEVELS, HOUR_PX, nextLevel, zoomTarget, decide, rubber, monthRows, mapRect, scaleAbout} from '../js/core/calzoom.js';
 import {ymd} from '../js/core/utils.js';
 
 test('levels run month to week to day', () => {
@@ -52,4 +52,17 @@ test('monthRows counts Monday-start weeks the month needs', () => {
 
 test('day hours are taller than week hours', () => {
   assert.deepEqual(HOUR_PX, {day: 64, week: 48});
+});
+
+test('mapRect moves one screen region onto another for an element with origin at its top-left', () => {
+  const box = {left: 100, top: 50, width: 800, height: 600};
+  // squeeze the whole view into a week row
+  assert.deepEqual(mapRect(box, box, {left: 100, top: 250, width: 800, height: 100}), {tx: 0, ty: 200, sx: 1, sy: 1 / 6});
+  // blow a cell up to fill the view
+  assert.deepEqual(mapRect(box, {left: 300, top: 150, width: 200, height: 100}, box), {tx: -800, ty: -600, sx: 4, sy: 6});
+});
+
+test('live scale about a point becomes a top-left-origin transform', () => {
+  assert.deepEqual(scaleAbout(2, 10, 20), {tx: -10, ty: -20, sx: 2, sy: 2});
+  assert.deepEqual(scaleAbout(1, 10, 20), {tx: 0, ty: 0, sx: 1, sy: 1});
 });

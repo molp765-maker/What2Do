@@ -14,6 +14,7 @@ import {Friends, bindFriends} from './features/friends.js';
 import {bindHome} from './features/home.js';
 import {bindDashboard} from './features/dashboard.js';
 import {bindShell} from './ui/shell.js';
+import {bindCalZoom} from './ui/zoom.js';
 
 on('render',render);
 on('friends:changed',render);
@@ -25,6 +26,7 @@ bindEvents();
 bindHome();
 bindDashboard();
 bindShell();
+bindCalZoom();
 bindDiary();
 bindCenter();
 bindNotifySettings();

@@ -23,3 +23,11 @@ return s}
 
 export function monthRows(year,month0){const first=new Date(year,month0,1),days=new Date(year,month0+1,0).getDate();
 const lead=Math.round((first-mon(first))/864e5);return Math.ceil((lead+days)/7)}
+
+// Transform (origin at the element's top-left) that moves screen region `from` onto region `to`
+// for an element laid out at `box`. Rects are {left, top, width, height} in viewport pixels.
+export function mapRect(box,from,to){const sx=to.width/from.width,sy=to.height/from.height;
+return {tx:to.left-box.left-(from.left-box.left)*sx,ty:to.top-box.top-(from.top-box.top)*sy,sx,sy}}
+
+// scale(s) around (ox, oy) in the element's own pixels, rewritten for a top-left origin
+export function scaleAbout(s,ox,oy){return {tx:ox*(1-s),ty:oy*(1-s),sx:s,sy:s}}

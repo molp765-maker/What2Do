@@ -1,0 +1,133 @@
+/* Motion system: one set of durations, curves and distances that every animation in the app uses.
+   Loaded last so it can retime rules from the other stylesheets without editing them. */
+
+:root{
+  /* Durations */
+  --dur-press:110ms;   /* finger down */
+  --dur-quick:180ms;   /* colour changes, exits */
+  --dur-base:260ms;    /* small UI transitions: menus, popovers, toggles */
+  --dur-screen:380ms;  /* page and sheet transitions */
+  --dur-spring:520ms;  /* spring settle; it reaches ~90% by a third of this */
+  --stagger:28ms;
+
+  /* Curves */
+  --ease-out:cubic-bezier(.22,1,.36,1);    /* fast start, long gentle settle (entrances) */
+  --ease-in:cubic-bezier(.4,0,.9,.5);      /* quick, unfussy exits */
+  --ease-io:cubic-bezier(.65,0,.35,1);     /* moving between two resting places */
+  --spring:cubic-bezier(.3,1.25,.6,1);     /* fallback; replaced by a true spring curve below */
+
+  /* Distances and scales (zeroed for reduced motion) */
+  --rise:10px;
+  --push:18px;
+  --pop-scale:.97;
+  --press-scale:.96;
+  --press-scale-lg:.985;
+}
+/* A critically-damped-ish spring with ~1.7% overshoot: settles, never wobbles. */
+@supports (transition-timing-function:linear(0,1)){
+  :root{--spring:linear(0,.006,.025 2.8%,.101 6.1%,.539 18.9%,.721 25.3%,.849 31.5%,.937 38.1%,.968 41.8%,.991 45.7%,1.006 50.1%,1.015 55%,1.017 63.9%,1.001 85.9%,1)}
+}
+
+/* ---------- Press feedback ----------
+   Down is quick and eased; release springs back. Only transform and colour change, so it stays on the compositor. */
+.btn,.fab,.nvb,.chip,button.ln,.lt,.h-tile,.seg button,.pmenu>button,.drawer button,.ck,.h-edit{
+  transition:transform var(--dur-spring) var(--spring),background-color var(--dur-quick) var(--ease-out),color var(--dur-quick) var(--ease-out),border-color var(--dur-quick) var(--ease-out),box-shadow var(--dur-quick) var(--ease-out);
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active,.fab:active,.nvb:active,.seg button:active,.ck:active{transform:scale(var(--press-scale));transition-duration:var(--dur-press),var(--dur-quick),var(--dur-quick),var(--dur-quick),var(--dur-quick);transition-timing-function:var(--ease-out)}
+.chip:active,button.ln:active,.lt:active,.h-tile:active,.pmenu>button:active,.drawer button:active{transform:scale(var(--press-scale-lg));transition-duration:var(--dur-press),var(--dur-quick),var(--dur-quick),var(--dur-quick),var(--dur-quick);transition-timing-function:var(--ease-out)}
+.nvb[aria-current=page]:active{transform:none}
+.btn:disabled:active{transform:none}
+
+/* ---------- Toggles and selection ---------- */
+.sw i{transition:background-color var(--dur-base) var(--ease-out)}
+.sw i:after{transition:transform var(--dur-spring) var(--spring),width var(--dur-quick) var(--ease-out)}
+.sw input:active+i:after{width:20px}
+.sw input:checked:active+i:after{transform:translateX(12px)}
+.seg3-pill{transition:transform var(--dur-spring) var(--spring)}
+.seg3 button,.seg3 em{transition:color var(--dur-base) var(--ease-out),background-color var(--dur-base) var(--ease-out)}
+.ck{transition:transform var(--dur-spring) var(--spring),background-color var(--dur-quick) var(--ease-out),border-color var(--dur-quick) var(--ease-out)}
+.ck svg{transition:stroke-dashoffset var(--dur-base) var(--ease-out) 40ms}
+.lt .tt{transition:color var(--dur-base) var(--ease-out)}
+.prog i{transition:width var(--dur-screen) var(--ease-out)}
+
+/* Completed task on Home: settle right and fade, timed to match controller.js (360ms). */
+.tkl.pop{animation:taskDone 360ms var(--ease-in) forwards}
+@keyframes taskDone{35%{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(var(--push))}}
+
+/* ---------- Nav pin glides between tabs ---------- */
+@property --px{syntax:'<length>';inherits:true;initial-value:-200px}
+.bbg{transition:--px var(--dur-spring) var(--spring)}
+.bbg.no-anim{transition:none}
+
+/* ---------- Page transitions ----------
+   Direct children of the page rise in with a short stagger. --dir pushes sideways when moving between tabs.
+   --el (elapsed ms) lets a re-render mid-animation resume where it was instead of snapping. */
+@keyframes pageIn{from{opacity:0;transform:translate3d(calc(var(--dir,0)*var(--push)),var(--rise),0)}}
+.main.entering>.page>*{animation:pageIn var(--dur-screen) var(--ease-out) both;animation-delay:calc(min(var(--i,0),6)*var(--stagger) - var(--el,0ms))}
+.main.entering>.page>*:nth-child(2){--i:1}.main.entering>.page>*:nth-child(3){--i:2}.main.entering>.page>*:nth-child(4){--i:3}
+.main.entering>.page>*:nth-child(5){--i:4}.main.entering>.page>*:nth-child(6){--i:5}.main.entering>.page>*:nth-child(n+7){--i:6}
+.main.entering[data-dir="1"]>.page>*{--dir:1}.main.entering[data-dir="-1"]>.page>*{--dir:-1}
+
+/* Calendar prev/next: the grid slides a little in the direction of travel. */
+@keyframes calIn{from{opacity:0;transform:translate3d(calc(var(--cdir)*var(--push)*4/3),0,0)}}
+.main[data-cal-dir] .month,.main[data-cal-dir] .tl{animation:calIn var(--dur-base) var(--ease-out) both;animation-delay:calc(0ms - var(--cel,0ms))}
+.main[data-cal-dir="1"]{--cdir:1}.main[data-cal-dir="-1"]{--cdir:-1}.main[data-cal-dir="0"]{--cdir:0}
+
+/* ---------- Dialog (sheet) ----------
+   Rises and scales up from just below centre; exits faster than it enters. Uses @starting-style and
+   allow-discrete so open and close both animate with no JS; older browsers simply skip the exit. */
+dialog{opacity:0;transform:translateY(calc(var(--rise)*2)) scale(var(--pop-scale));
+  transition:opacity var(--dur-quick) var(--ease-in),transform var(--dur-quick) var(--ease-in),overlay var(--dur-quick) allow-discrete,display var(--dur-quick) allow-discrete}
+dialog[open]{opacity:1;transform:none;transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-spring) var(--spring),overlay var(--dur-spring) allow-discrete,display var(--dur-spring) allow-discrete}
+@starting-style{dialog[open]{opacity:0;transform:translateY(calc(var(--rise)*2)) scale(var(--pop-scale))}}
+dialog::backdrop{opacity:0;transition:opacity var(--dur-quick) var(--ease-in),overlay var(--dur-quick) allow-discrete,display var(--dur-quick) allow-discrete}
+dialog[open]::backdrop{opacity:1;transition:opacity var(--dur-base) var(--ease-out),overlay var(--dur-base) allow-discrete,display var(--dur-base) allow-discrete}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+
+/* ---------- Notifications popover ---------- */
+.npop{transform-origin:top right;opacity:1;transform:none;
+  transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-spring) var(--spring),display var(--dur-spring) allow-discrete}
+.npop[hidden]{opacity:0;transform:translateY(calc(var(--rise)*-1)) scale(var(--pop-scale));
+  transition:opacity var(--dur-quick) var(--ease-in),transform var(--dur-quick) var(--ease-in),display var(--dur-quick) allow-discrete}
+@starting-style{.npop:not([hidden]){opacity:0;transform:translateY(calc(var(--rise)*-1)) scale(var(--pop-scale))}}
+
+/* ---------- Profile menu, drawer and their scrim ----------
+   #ov.closing is set by shell.js for the length of the exit; #ov.static stops a re-render replaying the entrance. */
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes menuIn{from{opacity:0;transform:translateY(calc(var(--rise)*-.6)) scale(var(--pop-scale))}}
+@keyframes menuOut{to{opacity:0;transform:translateY(calc(var(--rise)*-.4)) scale(var(--pop-scale))}}
+@keyframes drawerIn{from{transform:translate3d(-100%,0,0)}}
+@keyframes drawerOut{to{transform:translate3d(-100%,0,0)}}
+.scrim{animation:fadeIn var(--dur-base) var(--ease-out)}
+.pmenu{transform-origin:top left;animation:menuIn var(--dur-spring) var(--spring)}
+.drawer{animation:drawerIn var(--dur-screen) var(--ease-out)}
+.drawer>*{animation:fadeIn var(--dur-screen) var(--ease-out) both;animation-delay:60ms}
+#ov.closing .scrim{animation:fadeOut var(--dur-quick) var(--ease-in) forwards}
+#ov.closing .pmenu{animation:menuOut var(--dur-quick) var(--ease-in) forwards}
+#ov.closing .drawer{animation:drawerOut var(--dur-base) var(--ease-io) forwards}
+#ov.closing .drawer>*{animation:none}
+#ov.closing *{pointer-events:none}
+#ov.static .scrim,#ov.static .pmenu,#ov.static .drawer,#ov.static .drawer>*{animation:none}
+
+/* ---------- Toasts ---------- */
+@keyframes toastIn{from{opacity:0;transform:translateY(calc(var(--rise)*1.6)) scale(var(--pop-scale))}}
+@keyframes toastOut{to{opacity:0;transform:translateY(calc(var(--rise)*.6)) scale(var(--pop-scale))}}
+.nt{animation:toastIn var(--dur-spring) var(--spring) both}
+.nt.out{animation:toastOut var(--dur-quick) var(--ease-in) forwards;pointer-events:none}
+
+/* Old shared entrance (used by a few panels): retimed onto the system. */
+@keyframes nin{from{transform:translateY(calc(var(--rise)*.6));opacity:0}}
+
+/* ---------- Reduced motion ----------
+   Keep short cross-fades so state changes stay legible; remove all travel, scaling, springs and loops. */
+@media (prefers-reduced-motion:reduce){
+  :root{--rise:0px;--push:0px;--pop-scale:1;--press-scale:1;--press-scale-lg:1;--spring:var(--ease-out);--dur-spring:var(--dur-base);--dur-screen:var(--dur-base);--stagger:0ms}
+  .wv{animation:none}
+  .bbg{transition:none}
+  .drawer,#ov.closing .drawer{animation-name:fadeIn}
+  #ov.closing .drawer{animation-name:fadeOut}
+  .sw input:active+i:after{width:16px}
+  .sw input:checked:active+i:after{transform:translateX(16px)}
+}

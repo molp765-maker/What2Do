@@ -11,4 +11,4 @@ button{background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:2px solid var(--lilac);outline-offset:2px}
 .card :focus-visible,dialog :focus-visible,.npop :focus-visible,.pmenu :focus-visible{outline-color:var(--acc)}
 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+/* Reduced motion is handled in motion.css (keeps short fades, removes movement). */

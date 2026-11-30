@@ -38,7 +38,9 @@ if(!n.read)await mutate(()=>S.save('notifications',{...n,read:true}));emit('open
 function toast(text,id){let box=$('ntoasts');if(!box){box=document.createElement('div');box.id='ntoasts';box.className='ntoasts';document.body.appendChild(box)}
 const t=document.createElement('div');t.className='nt';t.setAttribute('role','status');
 t.innerHTML=`<button ${id?`data-ntoast="${id}"`:'data-ntclose'}>${text}</button><button data-ntclose aria-label="Dismiss">${ic('x')}</button>`;
-box.appendChild(t);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>t.remove(),7000)}
+box.appendChild(t);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>dismiss(t),7000)}
+// Toasts fade down before leaving the DOM.
+function dismiss(t){if(!t||t.classList.contains('out'))return;t.classList.add('out');setTimeout(()=>t.remove(),200)}
 
 export function bindCenter(){
 on('notify:changed',()=>{updateBadge();if(isOpen)refresh()});
@@ -49,8 +51,8 @@ document.addEventListener('click',async e=>{const t=e.target;
 const b=t.closest('[data-bell],[data-nopen],[data-nread],[data-ndel],[data-nall],[data-nclear],[data-nclose],[data-nperm],[data-nlater],[data-ntoast],[data-ntclose]');
 if(!b){if(isOpen&&!t.closest('#npop'))close();return}
 const d=b.dataset;
-if(d.ntclose!==undefined&&!d.ntoast){b.closest('.nt')?.remove();return}
-if(d.ntoast){b.closest('.nt')?.remove();return openNotification(d.ntoast)}
+if(d.ntclose!==undefined&&!d.ntoast){dismiss(b.closest('.nt'));return}
+if(d.ntoast){dismiss(b.closest('.nt'));return openNotification(d.ntoast)}
 if(d.bell!==undefined){isOpen?close():show(b);return}
 if(d.nclose!==undefined)return close();
 if(d.nopen){close();return openNotification(d.nopen)}

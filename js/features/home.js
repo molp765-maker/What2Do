@@ -1,6 +1,7 @@
 // Home: task-status donut from real data, next three events, open tasks by priority
+import {emit} from '../core/bus.js';
 import {ic} from '../core/icons.js';
-import {TODAY, addD, esc, hm, t12, today, ymd} from '../core/utils.js';
+import {addD, esc, hm, t12, today, ymd} from '../core/utils.js';
 import {Prefs} from '../storage/prefs.js';
 import {S, evOn} from '../storage/store.js';
 import {errCard} from '../ui/components.js';
@@ -15,8 +16,11 @@ export const openP=p=>S.tasks.filter(t=>!t.done&&(t.pri||2)===p);
 
 // Largest-remainder rounding so the whole percentages always add up to 100
 export function lr(a,tot){if(!tot)return a.map(()=>0);const ex=a.map(x=>x/tot*100),fl=ex.map(Math.floor);let rem=100-fl.reduce((s,x)=>s+x,0);ex.map((x,i)=>[x-fl[i],i]).sort((p,q)=>q[0]-p[0]).slice(0,rem).forEach(([,i])=>fl[i]++);return fl}
-// Completed = done. In progress = open and due today or overdue. Pending = open and due later (or undated).
-export function dnData(tasks=S.tasks,day=TODAY){const tot=tasks.length,dn=tasks.filter(t=>t.done).length,ac=tasks.filter(t=>!t.done&&t.due&&t.due<=day).length,pe=tot-dn-ac,p=lr([ac,dn,pe],tot),f=x=>tot?x/tot:0;
+// The donut covers one day: every open task, plus tasks completed today (doneAt). Tasks finished on earlier
+// days drop out, so a day starts with only what's still open — zero if everything was done.
+// Completed = done today. In progress = open and due today or overdue. Pending = open and due later (or undated).
+export const nowDay=()=>ymd(new Date());
+export function dnData(all=S.tasks,day=nowDay()){const tasks=all.filter(t=>!t.done||t.doneAt===day),tot=tasks.length,dn=tasks.filter(t=>t.done).length,ac=tasks.filter(t=>!t.done&&t.due&&t.due<=day).length,pe=tot-dn-ac,p=lr([ac,dn,pe],tot),f=x=>tot?x/tot:0;
 return {tot,seg:[{id:'a',lab:'In progress',n:ac,p:p[0],f:f(ac),s:0,col:'#2a0044'},{id:'c',lab:'Completed',n:dn,p:p[1],f:f(dn),s:f(ac),col:'#8a2a78'},{id:'p',lab:'Pending',n:pe,p:p[2],f:f(pe),s:f(ac)+f(dn),col:'#e0aaf0'}]}}
 const dnLabel=D=>`${D.tot} ${D.tot===1?'task':'tasks'}: ${D.seg.map(g=>`${g.p}% ${g.lab.toLowerCase()}`).join(', ')}`;
 const donut=D=>`<svg class="h-dn" viewBox="0 0 104 104" role="img" aria-label="${dnLabel(D)}"><circle r="${R}" cx="52" cy="52" fill="none" stroke="#e3d6a3" stroke-width="27"/>${D.seg.map(g=>`<circle data-id="${g.id}" r="${R}" cx="52" cy="52" fill="none" stroke="${g.col}" stroke-width="27" stroke-dasharray="${g.f*C} ${C}" stroke-dashoffset="${-g.s*C}"${g.f>0?'':' style="display:none"'} transform="rotate(-90 52 52)"/>`).join('')}<text x="52" y="60.35" text-anchor="middle" class="h-n">${D.tot}</text><text x="52" y="73" text-anchor="middle" class="h-nt">${D.tot===1?'task':'tasks'}</text></svg>`;
@@ -33,7 +37,7 @@ const sub={1:'Nothing needs you right now.',2:'Nothing important is waiting.',3:
 return `<div class="h-empty"><b>No ${PN[H.pf][0].toLowerCase()} tasks</b><span>${sub}</span></div>`}
 
 // Each Home widget; overview + nextup share the original side-by-side grid when they are next to each other
-const overviewW=()=>{const D=dnData();return `<section class="card h-donut-card" aria-label="Task status"><div class="h-dt">${today.toLocaleDateString('en-NZ',{weekday:'short',day:'numeric',month:'short'})}</div>${donut(D)}${legend(D)}</section>`};
+const overviewW=()=>{const D=dnData();return `<section class="card h-donut-card" aria-label="Task status"><div class="h-dt">${new Date().toLocaleDateString('en-NZ',{weekday:'short',day:'numeric',month:'short'})}</div>${donut(D)}${legend(D)}</section>`};
 const nextupW=()=>{const ne=nextEv();return `${tile(ne[0],0)}${tile(ne[1],1)}${tile(ne[2],1)}`};
 const EXTRA={today:todayWidget,plans:plansWidget,diary:diaryWidget,friends:friendsWidget};
 export function homeBody(ids){
@@ -75,5 +79,8 @@ raf=requestAnimationFrame(step)}
 
 export function setPriority(p){H.pf=clamp(p,1,3);updateHome()}
 export function bindHome(){
+// If the app stays open past midnight, redraw Home so the donut starts the new day
+let shownDay=nowDay();const dayCheck=()=>{const d=nowDay();if(d===shownDay)return;shownDay=d;if(document.querySelector('.h-dn'))emit('render')};
+setInterval(dayCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(b)setPriority(+b.dataset.pf)});
 document.addEventListener('keydown',e=>{const b=e.target.closest('.seg3 button');if(!b||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();setPriority(H.pf+(e.key==='ArrowRight'?1:-1));document.querySelector(`.seg3 [data-pf="${H.pf}"]`)?.focus()})}

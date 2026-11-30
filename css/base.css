@@ -4,7 +4,6 @@
 /* Type scale (12px floor for anything people read), line heights and spacing steps */
 --fs-xs:12px;--fs-sm:13px;--fs-base:14px;--fs-md:15px;--fs-lg:17px;--fs-xl:24px;--lh-tight:1.25;--lh-body:1.5;
 --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
---on-wall:0 1px 3px rgb(42 0 68 / .6);
 box-sizing:border-box}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}

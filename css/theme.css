@@ -274,7 +274,7 @@ body[data-view="auth"]{background-position:center bottom}
 }
 
 /* ---------- Readability: one type scale, clearer hierarchy, no faint text ----------
-   Uses the --fs-*, --sp-* and --on-wall tokens from base.css. Targets measured problems only:
+   Uses the --fs-* and --sp-* tokens from base.css. Targets measured problems only:
    text under 12px, headings that were no bigger than body text, faded text under WCAG AA,
    and text sitting straight on the flower wallpaper. */
 
@@ -282,7 +282,6 @@ body[data-view="auth"]{background-position:center bottom}
 .page{position:relative;isolation:isolate}
 .page::before{content:"";position:absolute;left:0;right:0;top:0;height:240px;z-index:-1;pointer-events:none;
   background:linear-gradient(to bottom,rgb(42 0 68 / .78),rgb(42 0 68 / .5) 55%,rgb(42 0 68 / 0))}
-h1,.sub,.sh,.h-hello,.h-need h2,.dy-count{text-shadow:var(--on-wall)}
 
 /* Page and section headings */
 h1{font-size:var(--fs-xl);line-height:var(--lh-tight);letter-spacing:-.01em}

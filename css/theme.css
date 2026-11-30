@@ -244,3 +244,31 @@ body[data-view="auth"]{background-position:center bottom}
 .dash-foot{display:flex;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--line)}
 .dash-dlg h3{margin:0 0 2px}.dash-dlg .sub{color:var(--mute);margin:0 0 10px}
 .dash-dlg .acts{display:flex;justify-content:flex-end;margin-top:14px}
+
+/* ---------- Calendar zoom levels: each level gets room for its own zoom ---------- */
+.cal-zoom{position:relative}
+.month{grid-template-rows:auto repeat(var(--rows,6),minmax(var(--rowmin,96px),1fr));min-height:calc(100dvh - 260px)}
+.cell{min-height:0}
+.cell .n{font-size:13px}
+.cell .ex,.more .ms{display:none}
+.hrs div{height:var(--hour,48px)}
+.hrs .hs{display:none}
+.col{height:calc(var(--hour,48px)*18);background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px var(--hour,48px))}
+.tl.dv .blk{padding:6px 11px;font-size:13.5px;border-radius:9px}
+.tl.dv .blk span{font-size:12px;margin-top:2px}
+.tl.wk .blk{padding:4px 8px}
+@media (max-width:700px){
+  .month{--rowmin:64px;min-height:calc(100dvh - 300px)}
+  .cell{align-content:flex-start;flex-flow:row wrap;gap:3px}
+  .cell .n{font-size:15px;width:28px;height:28px;flex:none;margin-right:calc(100% - 28px)}
+  .cell .ex{display:contents}
+  .more{font-size:10px;padding:0;line-height:5px}
+  .more .ml{display:none}.more .ms{display:inline}.more.m0{display:none}
+  .tl{--gut:34px}
+  .tl.wk .blk{padding:2px 3px;font-size:11px;font-weight:600;line-height:1.2}
+  .tl.wk .blk span{display:none}
+  .tl.wk .hrs .hl{display:none}.tl.wk .hrs .hs{display:inline}
+  .tl.wk .hrs div{padding-right:4px;font-size:10px}
+  .tl.wk .tlh>*{padding:6px 1px;font-size:11px}
+  .tl.wk .tlh b{font-size:15px}
+}

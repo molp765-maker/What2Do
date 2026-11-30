@@ -1,10 +1,9 @@
 /* Breakpoints: tablet 1000px, phone 700px */
 @media (max-width:1000px){.dy-cols{grid-template-columns:1fr}.dy-side{position:static}}
 @media (max-width:700px){
-.cell{min-height:70px;padding:3px}
+.cell{padding:4px 3px}
 .chip{font-size:0;height:5px;width:5px;padding:0;border-radius:50%;box-shadow:none;background:var(--cc);display:inline-block}
 .chip.tk{background:none;border:1.3px solid var(--mute);box-shadow:none}
-.tl.wk>*{min-width:640px}
 .two{grid-template-columns:1fr}
 .row{flex-wrap:wrap}.in{min-width:0;width:100%}
 .card,.card.t{grid-column:span 12}

@@ -17,7 +17,7 @@ let enterAt=-1e9,calAt=-1e9;const navIdx=k=>NAV.findIndex(([x])=>x===k);
 export const Router={cur:'home',calDir:null,go(){let h=location.hash.slice(1);if(h==='tasks'){Sch.tab='tasks';h='schedule'}this.cur=Cloud.signedIn&&Views[h]&&h!=='auth'?h:Cloud.signedIn?'home':'auth';render()}};
 export function render(){let v=Router.cur;if(!Cloud.signedIn)v='auth';else if(v==='auth')v='home';Router.cur=v;
 const entering=Router.last!==v,m=document.getElementById('main');
-if(entering){if(v==='calendar')C.view=C.cv||'month';else if(v==='schedule'&&Sch.tab!=='tasks')C.view=Sch.tab}
+if(entering){if(v==='calendar')C.view='month';else if(v==='schedule'&&Sch.tab!=='tasks')C.view=Sch.tab}
 if(v==='schedule'&&Sch.tab!=='tasks')C.view=Sch.tab;
 document.body.dataset.view=v;m.innerHTML=v==='auth'?authView():Views[v]();if(entering)m.scrollTop=0;
 motion(m,entering,Router.last,v);Router.last=v;

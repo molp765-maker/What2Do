@@ -10,7 +10,7 @@ import {Router, render} from './router.js';
 
 export function bindEvents(){
 document.addEventListener('click',async e=>{const t=e.target,b=t.closest('[data-chk],[data-tk],[data-ev],[data-day],[data-cal],[data-cv],[data-newev],[data-newtk],[data-sch]');
-if(!b){const c=t.closest('.cell,.col');if(c&&!t.closest('button')){let s='';if(c.classList.contains('col'))s=String(6+Math.floor((e.clientY-c.getBoundingClientRect().top)/48)).padStart(2,'0')+':00';evDlg(null,c.dataset.date,s)}return}
+if(!b){const c=t.closest('.cell,.col');if(c&&!t.closest('button')){let s='';if(c.classList.contains('col'))s=String(6+Math.floor((e.clientY-c.getBoundingClientRect().top)/(+c.dataset.hour||48))).padStart(2,'0')+':00';evDlg(null,c.dataset.date,s)}return}
 const d=b.dataset;
 if(d.sch){Sch.tab=d.sch;if(d.sch!=='tasks')C.view=d.sch;render()}
 else if(d.chk){const x=S.tasks.find(z=>z.id===d.chk);const row=b.closest('.tkl');if(x&&!x.done&&row&&row.closest('#hl')){row.classList.add('pop');await new Promise(r=>setTimeout(r,360))}try{await S.save('tasks',{...x,done:!x.done})}catch(er){S.err=er.message}render()}

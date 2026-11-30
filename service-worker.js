@@ -1,6 +1,6 @@
 // Offline app shell. Network first, so edits show up during development; cache is the fallback.
 // Phase 4 will extend this file with notification handling.
-const VERSION = 'w2d-v13';
+const VERSION = 'w2d-v14';
 const SHELL = [
   "./assets/icons/icon.svg",
   "./css/base.css",
@@ -47,6 +47,7 @@ const SHELL = [
   "./js/storage/cloud.js",
   "./js/storage/prefs.js",
   "./js/storage/store.js",
+  "./js/ui/celebrate.js",
   "./js/ui/components.js",
   "./js/ui/shell.js",
   "./js/ui/zoom.js",

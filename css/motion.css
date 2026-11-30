@@ -119,6 +119,9 @@ dialog[open]::backdrop{opacity:1;transition:opacity var(--dur-base) var(--ease-o
 .nt{animation:toastIn var(--dur-spring) var(--spring) both}
 .nt.out{animation:toastOut var(--dur-quick) var(--ease-in) forwards;pointer-events:none}
 
+/* ---------- Task-complete confetti (drawn by js/ui/celebrate.js) ---------- */
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;z-index:60;pointer-events:none}
+
 /* Old shared entrance (used by a few panels): retimed onto the system. */
 @keyframes nin{from{transform:translateY(calc(var(--rise)*.6));opacity:0}}
 

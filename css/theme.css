@@ -172,6 +172,16 @@ button.h-tile:hover{background:#f3e9c4}
 .auth-card h1{font:700 24px/1.2 "Poppins",sans-serif;color:var(--ink);margin:4px 0 6px}
 .auth-copy{color:#4f2b60;font-size:13px;margin:0 0 14px}
 .auth-card .f input{height:42px;min-width:0;width:100%}
+/* Password field with a show/hide eye button inside it */
+.pw{position:relative;display:block}
+.auth-card .pw input{padding-right:48px}
+.pw-eye{position:absolute;top:0;right:0;bottom:0;width:46px;display:grid;place-items:center;border:0;background:none;color:var(--mute);cursor:pointer;border-radius:0 14px 14px 0;-webkit-tap-highlight-color:transparent}
+.pw-eye:hover{color:var(--magenta)}
+.pw-eye:focus-visible{outline:2px solid var(--magenta);outline-offset:-4px}
+.pw-eye svg{width:20px;height:20px}
+.pw-eye[aria-pressed="false"] svg:last-child,.pw-eye[aria-pressed="true"] svg:first-child{display:none}
+/* Edge's own reveal button would double up with ours */
+.pw input::-ms-reveal{display:none}
 .auth-submit{width:100%;height:42px;margin-top:6px;background:var(--magenta)!important;color:#fff!important}
 .auth-submit:disabled{opacity:.55;cursor:not-allowed}
 .auth-status{text-align:center;margin-top:10px;min-height:18px}

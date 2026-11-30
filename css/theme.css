@@ -262,7 +262,7 @@ body[data-view="auth"]{background-position:center bottom}
   .cell{align-content:flex-start;flex-flow:row wrap;gap:3px}
   .cell .n{font-size:15px;width:28px;height:28px;flex:none;margin-right:calc(100% - 28px)}
   .cell .ex{display:contents}
-  .more{font-size:10px;padding:0;line-height:5px}
+  .more{font-size:10px;line-height:10px;padding:7px 6px;margin:-7px -6px}
   .more .ml{display:none}.more .ms{display:inline}.more.m0{display:none}
   .tl{--gut:34px}
   .tl.wk .blk{padding:2px 3px;font-size:11px;font-weight:600;line-height:1.2}

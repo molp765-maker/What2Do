@@ -12,7 +12,7 @@ export function openRelated(n){
 const r=n.related||{};
 if(r.type==='event'){
 if(!S.events.some(e=>e.id===r.id))return emit('notify:info','That event no longer exists.');
-C.view='day';C.d=pd(r.date);go('calendar');evDlg(r.id,r.date)}
+C.view='day';C.keepView=location.hash!=='#calendar';C.d=pd(r.date);go('calendar');evDlg(r.id,r.date)}
 else if(r.type==='task'){
 if(!S.tasks.some(t=>t.id===r.id))return emit('notify:info','That task no longer exists.');
 go('schedule');Sch.tab='tasks';emit('render');tkDlg(r.id)}

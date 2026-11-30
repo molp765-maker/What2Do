@@ -66,13 +66,17 @@ document.body.append(ghost);
 go();
 const neu=surface();if(!neu){ghost.remove();return}
 const nb=box(neu),r=dir>0?inRegion:region(neu,view,from,date);
-const done=()=>{ghost.remove();neu.style.transformOrigin=''};
+let cur=neu,mo=null;
+const done=()=>{mo?.disconnect();ghost.remove();cur.style.transformOrigin=''};
 if(!r||reduce()){const f=ghost.animate([{opacity:1},{opacity:0}],{duration:180,easing:EASE_OUT,fill:'forwards'});neu.animate([{opacity:0},{opacity:1}],{duration:180,easing:EASE_OUT});f.finished.then(done,done);return}
 const gEnd=dir>0?mapRect(ob,r,ob):mapRect(ob,ob,r),nStart=dir>0?mapRect(nb,nb,r):mapRect(nb,r,ob);
 neu.style.transformOrigin='0 0';
 const opts={duration:DUR,easing:EASE_OUT};
 const ga=ghost.animate([{transform:ghost.style.transform,opacity:1},{opacity:dir>0?0:.6,offset:.55},{transform:tf(gEnd),opacity:0}],{...opts,fill:'forwards'});
-neu.animate([{transform:tf(nStart),opacity:0},{opacity:1,offset:.45},{transform:'none',opacity:1}],opts);
+const keys=[{transform:tf(nStart),opacity:0},{opacity:1,offset:.45},{transform:'none',opacity:1}];let na=neu.animate(keys,opts);
+// A re-render during the morph (sync, friends refresh) replaces the view: carry the animation over to the new one.
+mo=new MutationObserver(()=>{const s=surface();if(!s||s===cur)return;const t=na.currentTime;cur=s;s.style.transformOrigin='0 0';na=s.animate(keys,opts);na.currentTime=t});
+mo.observe(document.getElementById('main'),{childList:true,subtree:true});
 ga.finished.then(done,done)}
 
 export function bindCalZoom(){
@@ -86,6 +90,9 @@ const lift=e=>{if(!pts.delete(e.pointerId))return;if(g?.kind==='touch'&&pts.size
 document.addEventListener('pointerup',lift);document.addEventListener('pointercancel',lift);
 // A pinch that started on an event must not open it when the fingers lift
 document.addEventListener('click',e=>{if(performance.now()<swallowUntil){swallowUntil=0;e.preventDefault();e.stopPropagation()}},true);
+// Two fingers on the calendar belong to the zoom: stop the browser turning a drifting pinch into a scroll
+// (which would cancel the pointers mid-gesture). One-finger scrolling is untouched.
+document.addEventListener('touchmove',e=>{if(e.touches.length>=2&&inSurface(e.target))e.preventDefault()},{passive:false});
 // iOS Safari pinch events
 for(const t of ['gesturestart','gesturechange','gestureend'])document.addEventListener(t,e=>{if(inSurface(e.target))e.preventDefault()},{passive:false});
 // Trackpad pinch and Ctrl + mouse wheel

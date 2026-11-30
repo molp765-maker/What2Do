@@ -11,6 +11,8 @@ import {HOUR_PX, monthRows} from '../core/calzoom.js';
 
 const dyBtn=k=>`<button class="btn" data-dydate="${k}">${diaryDays().has(k)?'Open diary entry':'Write diary entry'}</button>`;
 export const C={view:'month',d:new Date(today)};
+// Arriving on the Calendar shows the month, unless something (a notification link) asked for a view just before.
+export function enterCalendar(){if(!C.keepView)C.view='month';C.keepView=false}
 function friendChip(item,friend,type){
 const title=item.title||'Untitled',tag=friend.email.split('@')[0]||friend.email,color=Friends.color(friend.id);
 return `<button type="button" class="chip shared-chip ${type==='tasks'?'tk':''} ${item.done?'done':''}" style="--cc:${color}" data-shared-readonly title="Shared by ${esc(friend.email)}: ${esc(title)}" aria-label="Shared by ${esc(friend.email)}: ${esc(title)}"><b>${esc(tag)}</b> · ${type==='events'&&item.start?`<b>${t12(item.start)}</b> `:''}${esc(title)}</button>`;

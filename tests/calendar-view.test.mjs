@@ -1,6 +1,6 @@
 import test, {afterEach} from 'node:test';
 import assert from 'node:assert/strict';
-import {C, calView, tlV} from '../js/features/calendar.js';
+import {C, calView, enterCalendar, tlV} from '../js/features/calendar.js';
 import {S} from '../js/storage/store.js';
 
 const cells = h => (h.match(/class="cell /g) || []).length;
@@ -44,4 +44,18 @@ test('timed events are placed using the hour height of the view', () => {
 test('week hour labels have a short form for phones', () => {
   const week = tlV(Array.from({length: 7}, (_, i) => new Date(2026, 10, 16 + i)));
   assert.match(week, /<span class="hl">9am<\/span><span class="hs">9a<\/span>/);
+});
+
+test('arriving on the calendar shows the month', () => {
+  C.view = 'week';
+  enterCalendar();
+  assert.equal(C.view, 'month');
+});
+
+test('a notification link that asks for a day keeps the day view once', () => {
+  C.view = 'day'; C.keepView = true;
+  enterCalendar();
+  assert.equal(C.view, 'day');
+  enterCalendar();
+  assert.equal(C.view, 'month');
 });

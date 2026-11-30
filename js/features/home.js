@@ -9,7 +9,7 @@ import {getLayout} from './dashboard.js';
 import {todayWidget, plansWidget, diaryWidget, friendsWidget} from './widgets.js';
 
 export const H={pf:1};
-export const PN={1:['Urgent','var(--bad)'],2:['Important','#c98024'],3:['Low','#7b6a86']};
+export const PN={1:['Urgent','var(--bad)'],2:['Important','#9a5e12'],3:['Low','#7b6a86']};
 const R=39.5,C=2*Math.PI*R;
 export const openP=p=>S.tasks.filter(t=>!t.done&&(t.pri||2)===p);
 

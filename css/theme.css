@@ -272,3 +272,71 @@ body[data-view="auth"]{background-position:center bottom}
   .tl.wk .tlh>*{padding:6px 1px;font-size:11px}
   .tl.wk .tlh b{font-size:15px}
 }
+
+/* ---------- Readability: one type scale, clearer hierarchy, no faint text ----------
+   Uses the --fs-*, --sp-* and --on-wall tokens from base.css. Targets measured problems only:
+   text under 12px, headings that were no bigger than body text, faded text under WCAG AA,
+   and text sitting straight on the flower wallpaper. */
+
+/* Calm the flowers behind each page's title area (the rest of the wallpaper stays vivid) */
+.page{position:relative;isolation:isolate}
+.page::before{content:"";position:absolute;left:0;right:0;top:0;height:240px;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,rgb(42 0 68 / .78),rgb(42 0 68 / .5) 55%,rgb(42 0 68 / 0))}
+h1,.sub,.sh,.h-hello,.h-need h2,.dy-count{text-shadow:var(--on-wall)}
+
+/* Page and section headings */
+h1{font-size:var(--fs-xl);line-height:var(--lh-tight);letter-spacing:-.01em}
+.sub{font-size:var(--fs-base);margin-top:var(--sp-1)}
+.sh{font:600 var(--fs-md)/var(--lh-tight) "Poppins",sans-serif;letter-spacing:0;text-transform:none;color:var(--cream);margin:var(--sp-6) 0 var(--sp-3)}
+.sh span{color:var(--lilac);font-weight:500}
+.card h2{font:600 var(--fs-md)/var(--lh-tight) "Poppins",sans-serif;color:var(--ink)}
+
+/* Labels vs descriptions: labels lead, descriptions support */
+.row b{font-weight:600}
+.row span,.empty span,.lt .mt{font-size:var(--fs-sm);line-height:1.45}
+.f>span{font:500 var(--fs-sm) "Poppins",sans-serif;color:var(--mute);margin-bottom:var(--sp-1)}
+.repeat-hint,.friend-privacy,.plan-row small,.pm-head small,.dash-dy small,.friend-card>header span,.friend-add label,.shared-calendars legend,.shared-calendars label,.friend-share-group h4,.tm{font-size:var(--fs-sm)}
+.badge{font-size:var(--fs-xs);font-weight:600}
+.btn.sm{font-size:var(--fs-sm)}
+
+/* Home */
+.h-dt{font:600 var(--fs-sm)/1.2 "Poppins",sans-serif;letter-spacing:0}
+.h-lg span{font:500 var(--fs-sm)/1.3 "Poppins",sans-serif}
+.h-tile{gap:2px}
+.h-tile small{font:500 var(--fs-xs)/1.2 "Poppins",sans-serif}
+.h-tile b{font-size:var(--fs-base)}
+.h-tile span,.h-tile.sm span{font:500 var(--fs-xs)/1.3 "Poppins",sans-serif;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.seg3 button{font-size:var(--fs-sm)}
+.seg3 em{font:700 var(--fs-xs)/17px "Poppins",sans-serif;font-style:normal;min-width:17px;height:17px;padding:0 4px}
+
+/* Calendar, timeline and diary calendar */
+.dow{color:var(--ink);font-weight:600}
+.cell.out .n,.dy-d.out{opacity:.6}
+.tlh>*{color:var(--ink)}
+.hrs div{font-size:var(--fs-xs)}
+.blk span{font-size:var(--fs-xs)}
+.dy-day i,.dy-g i{font-size:var(--fs-xs);color:var(--mute)}
+.shared-chip b{font-size:inherit}
+
+/* Notifications, drawer, badges */
+.ng{font-size:var(--fs-sm);letter-spacing:0;text-transform:none}
+.nb time,.nc{font-size:var(--fs-xs)}
+.hd-bell .nbadge{font-size:10.5px;min-width:17px;height:17px;line-height:17px;border-radius:9px}
+.drawer b{font-size:var(--fs-sm);letter-spacing:0;text-transform:none;color:var(--lilac)}
+.drawer small{font-size:var(--fs-xs);color:var(--lilac)}
+.auth-eyebrow{font-size:var(--fs-xs)}
+
+
+@media (max-width:700px){
+  h1{font-size:22px}
+  .sh{margin-top:var(--sp-5)}
+  .more{font-size:11px}
+  .tl.wk .hrs div{font-size:11px}
+  .tl.wk .tlh>*{font-size:var(--fs-xs)}
+  /* Home tiles grow to fit two lines instead of clipping; filter labels stay inside their thirds */
+  .h-gr{grid-template-rows:minmax(78px,auto) minmax(78px,auto)}
+  .h-gr.solo-nx{grid-template-rows:minmax(78px,auto)}
+  .h-gr.solo-ov{grid-template-rows:auto}
+  .seg3 button{font-size:var(--fs-xs);gap:2px;padding:0 2px;letter-spacing:-.01em}
+  .seg3 em{padding:0 3px;min-width:16px}
+}

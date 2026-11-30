@@ -1,6 +1,10 @@
 /* Design tokens (plum theme), reset and global defaults */
 :root{--plum:#500071;--deep:#2a0044;--magenta:#8a2a78;--lilac:#e0aaf0;--cream:#efe3b8;--cream2:#fbf4d8;
---bg:#fbf4d8;--panel:#efe3b8;--ink:#2a0044;--mute:#6a2f7e;--line:#d9c98f;--acc:#8a2a78;--accink:#efe3b8;--hover:#e6d9a8;--warm:#b8741a;--ok:#2a8f84;--bad:#c62828;--bad-ink:#a3211f;--bad-soft:#f4d5d0;--stage:var(--bg);
+--bg:#fbf4d8;--panel:#efe3b8;--ink:#2a0044;--mute:#6a2f7e;--line:#c4ad62;--acc:#8a2a78;--accink:#efe3b8;--hover:#e6d9a8;--warm:#9a5e12;--ok:#1f7a70;--bad:#b3261e;--bad-ink:#a3211f;--bad-soft:#f4d5d0;--stage:var(--bg);
+/* Type scale (12px floor for anything people read), line heights and spacing steps */
+--fs-xs:12px;--fs-sm:13px;--fs-base:14px;--fs-md:15px;--fs-lg:17px;--fs-xl:24px;--lh-tight:1.25;--lh-body:1.5;
+--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+--on-wall:0 1px 3px rgb(42 0 68 / .6);
 box-sizing:border-box}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}

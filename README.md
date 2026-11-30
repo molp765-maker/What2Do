@@ -6,6 +6,7 @@ Personal planner. Get in touch with past, present and future.
 - Header with menu drawer, profile menu, logo and notification bell, then a scalloped band with five round tabs: Home, Calendar, Schedule, Diary, Future plans. The active tab sits in a droplet pin cut out of the band (`--px` is set in `js/ui/shell.js`).
 - Friends and Settings live behind the profile icon (and the menu drawer). Sign out is in the profile menu. The Assistant stays an honest placeholder in the drawer.
 - Home: task-status donut computed from real tasks (Completed = done, In progress = open and due today or overdue, Pending = open and due later or undated, whole percentages that add up to 100), the next three events, and open tasks filtered by priority. The ring fills from zero each time Home opens and eases when tasks change.
+- Calendar opens on the month. Pinch (or Ctrl + scroll / trackpad pinch, or the `+` and `-` keys) to zoom: month → the week under your fingers → that day, and back out. The view follows the gesture and settles with a morph; a small pinch springs back. The Day / Week / Month buttons use the same morph. Logic in `js/core/calzoom.js` (unit tested), gestures in `js/ui/zoom.js`.
 - Schedule combines the Day and Week timelines with the Tasks list. `#tasks` links still work and open Schedule on Tasks.
 - Styling: `css/base.css` (tokens), `layout.css` (shell), `components.css` (shared components), `theme.css` (plum skin and new screens), `responsive.css`. Images live in `assets/images/`. There is no dark mode or theme setting.
 

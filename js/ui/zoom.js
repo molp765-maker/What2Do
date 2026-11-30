@@ -7,6 +7,7 @@ import {addD, mon, pd, ymd} from '../core/utils.js';
 
 const DUR=380,SPRING_MS=520,WHEEL_IDLE=140,WHEEL_K=0.01,SWALLOW_MS=400,SAMPLE_MS=80;
 const EASE_OUT='cubic-bezier(.22,1,.36,1)';
+const FADE_MS=300,EASE_SMOOTH='cubic-bezier(.4,0,.2,1)';
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const spring=()=>{const v=getComputedStyle(document.documentElement).getPropertyValue('--spring').trim();return v||'cubic-bezier(.3,1.25,.6,1)'};
 const onCal=()=>document.body.dataset.view==='calendar';
@@ -66,16 +67,26 @@ document.body.append(ghost);
 go();
 const neu=surface();if(!neu){ghost.remove();return}
 const nb=box(neu),r=dir>0?inRegion:region(neu,view,from,date);
-let cur=neu,mo=null;
+let cur=neu,mo=null,keys,opts,origin,ga;
 const done=()=>{mo?.disconnect();ghost.remove();cur.style.transformOrigin=''};
-if(!r||reduce()){const f=ghost.animate([{opacity:1},{opacity:0}],{duration:180,easing:EASE_OUT,fill:'forwards'});neu.animate([{opacity:0},{opacity:1}],{duration:180,easing:EASE_OUT});f.finished.then(done,done);return}
-const gEnd=dir>0?mapRect(ob,r,ob):mapRect(ob,ob,r),nStart=dir>0?mapRect(nb,nb,r):mapRect(nb,r,ob);
-neu.style.transformOrigin='0 0';
-const opts={duration:DUR,easing:EASE_OUT};
-const ga=ghost.animate([{transform:ghost.style.transform,opacity:1},{opacity:dir>0?0:.6,offset:.55},{transform:tf(gEnd),opacity:0}],{...opts,fill:'forwards'});
-const keys=[{transform:tf(nStart),opacity:0},{opacity:1,offset:.45},{transform:'none',opacity:1}];let na=neu.animate(keys,opts);
-// A re-render during the morph (sync, friends refresh) replaces the view: carry the animation over to the new one.
-mo=new MutationObserver(()=>{const s=surface();if(!s||s===cur)return;const t=na.currentTime;cur=s;s.style.transformOrigin='0 0';na=s.animate(keys,opts);na.currentTime=t});
+if(reduce()){const f=ghost.animate([{opacity:1},{opacity:0}],{duration:180,easing:EASE_OUT,fill:'forwards'});neu.animate([{opacity:0},{opacity:1}],{duration:180,easing:EASE_OUT});f.finished.then(done,done);return}
+if(!live||!r){
+  // Tab click or +/- key: a soft crossfade with a barely-there scale hint, no stretching and no overshoot.
+  const s=dir>0?.985:1.015;origin='50% 0';opts={duration:FADE_MS,easing:EASE_SMOOTH};
+  ghost.style.transformOrigin=origin;
+  // The old view is gone by 60% of the way; the animation runs the full length so `done` waits for the new view.
+  ga=ghost.animate([{transform:'none',opacity:1},{transform:`scale(${2-s})`,opacity:0,offset:.6},{transform:`scale(${2-s})`,opacity:0}],{...opts,fill:'forwards'});
+  keys=[{transform:`scale(${s})`,opacity:0},{transform:'none',opacity:1}];
+}else{
+  // Pinch: morph from the fingers' position into the next level.
+  const gEnd=dir>0?mapRect(ob,r,ob):mapRect(ob,ob,r),nStart=dir>0?mapRect(nb,nb,r):mapRect(nb,r,ob);
+  origin='0 0';opts={duration:DUR,easing:EASE_OUT};
+  ga=ghost.animate([{transform:ghost.style.transform,opacity:1},{opacity:dir>0?0:.6,offset:.55},{transform:tf(gEnd),opacity:0}],{...opts,fill:'forwards'});
+  keys=[{transform:tf(nStart),opacity:0},{opacity:1,offset:.45},{transform:'none',opacity:1}];
+}
+neu.style.transformOrigin=origin;let na=neu.animate(keys,opts);
+// A re-render during the animation (sync, friends refresh) replaces the view: carry the animation over to the new one.
+mo=new MutationObserver(()=>{const s=surface();if(!s||s===cur)return;const t=na.currentTime;cur=s;s.style.transformOrigin=origin;na=s.animate(keys,opts);if(t!=null)na.currentTime=t});
 mo.observe(document.getElementById('main'),{childList:true,subtree:true});
 ga.finished.then(done,done)}
 

@@ -37,6 +37,8 @@
 .btn:active,.fab:active,.nvb:active,.seg button:active,.ck:active{transform:scale(var(--press-scale));transition-duration:var(--dur-press),var(--dur-quick),var(--dur-quick),var(--dur-quick),var(--dur-quick);transition-timing-function:var(--ease-out)}
 .chip:active,button.ln:active,.lt:active,.h-tile:active,.pmenu>button:active,.drawer button:active{transform:scale(var(--press-scale-lg));transition-duration:var(--dur-press),var(--dur-quick),var(--dur-quick),var(--dur-quick),var(--dur-quick);transition-timing-function:var(--ease-out)}
 .nvb[aria-current=page]:active{transform:none}
+/* Segmented tabs (calendar Day/Week/Month) release smoothly instead of springing back */
+.seg button{transition-timing-function:var(--ease-out);transition-duration:var(--dur-base),var(--dur-quick),var(--dur-quick),var(--dur-quick),var(--dur-quick)}
 .btn:disabled:active{transform:none}
 
 /* ---------- Toggles and selection ---------- */
